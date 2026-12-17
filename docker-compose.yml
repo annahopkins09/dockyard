@@ -1,0 +1,30 @@
+name: dockyard
+
+services:
+  dockyard:
+    image: ${DOCKYARD_IMAGE:-dockyard:local}
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOST: 0.0.0.0
+      APP_NAME: ${APP_NAME:-Dockyard}
+      APP_DESCRIPTION: ${APP_DESCRIPTION:-Self-hosted bot runner}
+      DASHBOARD_USERNAME: ${DASHBOARD_USERNAME:-admin}
+      DASHBOARD_PASSWORD: ${DASHBOARD_PASSWORD:?set DASHBOARD_PASSWORD in .env}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:-}
+      DOCKYARD_ENCRYPTION_KEY: ${DOCKYARD_ENCRYPTION_KEY:-}
+      # PostgreSQL is external: set POSTGRES_URL (or DATABASE_URL) in .env.
+      POSTGRES_URL: ${POSTGRES_URL:-}
+      DATABASE_URL: ${DATABASE_URL:-}
+      BOTS_DIR: /data/bots
+    ports:
+      - "${DOCKYARD_PORT:-3000}:3000"
+    volumes:
+      - dockyard-data:/data
+
+volumes:
+  dockyard-data:
