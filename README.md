@@ -127,10 +127,10 @@ the toolchains for the runtimes your bots use.
 The Dockyard server itself cannot run in a Worker: bot execution requires
 operating-system child processes and persistent filesystem access. To put a
 Cloudflare Worker in front of an existing Dockyard deployment, set the Cloudflare
-project root directory to `apps/dokploy` and deploy the included Worker
-configuration. Set the Worker variable `DOCKYARD_ORIGIN` to the HTTP(S) origin
-of the running Dockyard server (without a path); the Worker forwards requests
-and responses to that server.
+project root directory to `/` and deploy the root `wrangler.jsonc` configuration.
+Set the Worker variable `DOCKYARD_ORIGIN` to the HTTP(S) origin of the running
+Dockyard server (without a path); the Worker forwards requests and responses to
+that server.
 
 The Worker is available on its `workers.dev` URL by default. A custom domain or
 route can be attached in Cloudflare after deployment.

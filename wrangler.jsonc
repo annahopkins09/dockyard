@@ -1,0 +1,7 @@
+{
+	"name": "dockyard-edge",
+	"main": "apps/dokploy/worker.js",
+	"compatibility_date": "2026-12-17",
+	"workers_dev": true,
+	"previews": {}
+}
